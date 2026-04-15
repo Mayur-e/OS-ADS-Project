@@ -1,0 +1,117 @@
+/* ── Google Fonts ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #030712;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── Component Classes ────────────────────────────── */
+@layer components {
+
+  /* Card */
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-2xl p-4 shadow-xl;
+  }
+  .card-title {
+    @apply text-white font-bold text-sm mb-3 flex items-center gap-2;
+    letter-spacing: 0.01em;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600
+           text-white font-semibold text-sm transition-all duration-200
+           active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-green {
+    @apply px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600
+           text-white font-semibold text-sm transition-all duration-200 active:scale-95;
+  }
+  .btn-yellow {
+    @apply px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600
+           text-white font-semibold text-sm transition-all duration-200 active:scale-95;
+  }
+  .btn-danger {
+    @apply px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-700
+           text-white font-semibold text-sm transition-all duration-200 active:scale-95;
+  }
+  .btn-gray {
+    @apply px-3 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700
+           text-gray-300 text-xs font-semibold transition-all duration-150 active:scale-95
+           disabled:opacity-30 disabled:cursor-not-allowed;
+  }
+
+  /* Badges */
+  .badge-safe {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold
+           bg-emerald-950 border border-emerald-800 text-emerald-400;
+  }
+  .badge-danger {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold
+           bg-red-950 border border-red-800 text-red-400;
+  }
+}
+
+/* ── Animations ───────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(40px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0)    scale(1); }
+}
+@keyframes pulseRing {
+  0%  { box-shadow: 0 0 0 0   rgba(99,102,241,0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(99,102,241,0); }
+  100%{ box-shadow: 0 0 0 0   rgba(99,102,241,0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%, 100% { background-position: -1000px 0; }
+  50% { background-position: 1000px 0; }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(239,68,68,0.5); }
+  50% { box-shadow: 0 0 40px rgba(239,68,68,0.8); }
+}
+@keyframes slideIn {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.fade-in   { animation: fadeSlideIn 0.3s ease-out; }
+.animate-toast-in { animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.animate-spin { animation: spin 0.9s linear infinite; }
+.pulse-ring { animation: pulseRing 1.5s ease-out infinite; }
+.animate-shimmer { animation: shimmer 2s infinite; }
+.animate-glow { animation: glow 2s ease-in-out infinite; }
+.animate-slide-in { animation: slideIn 0.4s ease-out; }
+
+/* ── Utility Classes ──────────────────────────────── */
+.grad-text {
+  @apply bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent;
+}
+.grad-border {
+  @apply border-l-4 border-l-indigo-500;
+}
+.transition-all-300 {
+  @apply transition-all duration-300;
+}
